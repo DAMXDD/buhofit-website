@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFit Gym | Transforma Tu Cuerpo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gymDark: '#121212',
+                        gymCard: '#1e1e1e',
+                        gymRed: '#e50914',
+                        gymRedHover: '#b20710'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom smooth pulse animation for badges */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(229, 9, 20, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(229, 9, 20, 0.8); }
+        }
+        .glow-effect {
+            animation: pulseGlow 3s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gymDark text-gray-100 antialiased selection:bg-gymRed selection:text-white overflow-x-hidden">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gymDark/95 backdrop-blur-md border-b border-neutral-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2" data-aos="fade-down" data-aos-duration="800">
+                    <span class="text-3xl font-black tracking-wider text-white">POWER<span class="text-gymRed">FIT</span></span>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8" data-aos="fade-down" data-aos-duration="800" data-aos-delay="100">
+                    <a href="#inicio" class="text-sm font-semibold hover:text-gymRed transition-colors transform hover:scale-105 duration-200">Inicio</a>
+                    <a href="#servicios" class="text-sm font-semibold hover:text-gymRed transition-colors transform hover:scale-105 duration-200">Servicios</a>
+                    <a href="#clases" class="text-sm font-semibold hover:text-gymRed transition-colors transform hover:scale-105 duration-200">Clases</a>
+                    <a href="#entrenadores" class="text-sm font-semibold hover:text-gymRed transition-colors transform hover:scale-105 duration-200">Entrenadores</a>
+                    <a href="#planes" class="text-sm font-semibold hover:text-gymRed transition-colors transform hover:scale-105 duration-200">Planes</a>
+                    <a href="#contacto" class="text-sm font-semibold hover:text-gymRed transition-colors transform hover:scale-105 duration-200">Contacto</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:block" data-aos="fade-down" data-aos-duration="800" data-aos-delay="200">
+                    <a href="#planes" class="bg-gymRed hover:bg-gymRedHover text-white px-5 py-2.5 rounded-xl font-bold text-sm transition-all transform hover:scale-105 shadow-lg shadow-gymRed/30 inline-block">
+                        Únete Ahora
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" aria-label="Menú principal" class="text-white focus:outline-none p-2 rounded-lg hover:bg-neutral-800 transition-colors">
+                        <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gymCard border-b border-neutral-800 px-4 pt-2 pb-6 space-y-3 transition-all duration-300 transform origin-top">
+            <a href="#inicio" class="mobile-link block py-2 text-base font-medium hover:text-gymRed transition-colors">Inicio</a>
+            <a href="#servicios" class="mobile-link block py-2 text-base font-medium hover:text-gymRed transition-colors">Servicios</a>
+            <a href="#clases" class="mobile-link block py-2 text-base font-medium hover:text-gymRed transition-colors">Clases</a>
+            <a href="#entrenadores" class="mobile-link block py-2 text-base font-medium hover:text-gymRed transition-colors">Entrenadores</a>
+            <a href="#planes" class="mobile-link block py-2 text-base font-medium hover:text-gymRed transition-colors">Planes</a>
+            <a href="#contacto" class="mobile-link block py-2 text-base font-medium hover:text-gymRed transition-colors">Contacto</a>
+            <div class="pt-2">
+                <a href="#planes" class="mobile-link block text-center bg-gymRed hover:bg-gymRedHover text-white px-5 py-3 rounded-xl font-bold text-base transition-all shadow-lg shadow-gymRed/30">
+                    Únete Ahora
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 bg-neutral-950 overflow-hidden">
+        <!-- Background Image with Overlay and Ken Burns Effect -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80" alt="Gym background" class="w-full h-full object-cover opacity-40 transform scale-105 animate-pulse duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-gymDark via-gymDark/60 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-24">
+            <div data-aos="zoom-in" data-aos-duration="1000">
+                <span class="inline-block bg-gymRed/10 border border-gymRed/30 text-gymRed font-bold text-xs uppercase px-4 py-1.5 rounded-full mb-6 tracking-widest glow-effect">
+                    Desata Tu Potencial
+                </span>
+            </div>
+            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black uppercase tracking-tight text-white mb-6 leading-tight" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                Transforma Tu Cuerpo <br><span class="text-gymRed transition-colors duration-300">Supera Tus Límites</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-400 text-base sm:text-lg mb-10 leading-relaxed" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                Equipamiento de última generación, entrenadores profesionales y un ambiente diseñado para llevarte al siguiente nivel en tu acondicionamiento físico.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
+                <a href="#planes" class="w-full sm:w-auto bg-gymRed hover:bg-gymRedHover text-white font-bold px-8 py-4 rounded-xl text-base transition-all transform hover:-translate-y-1 hover:scale-105 shadow-xl shadow-gymRed/40 text-center">
+                    Ver Membresías
+                </a>
+                <a href="#clases" class="w-full sm:w-auto bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-bold px-8 py-4 rounded-xl text-base transition-all transform hover:-translate-y-1 text-center">
+                    Explorar Clases
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services / Features Section -->
+    <section id="servicios" class="py-24 bg-gymDark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="text-gymRed font-bold text-sm uppercase tracking-widest mb-3">¿Por Qué Elegirnos?</h2>
+                <h3 class="text-3xl sm:text-4xl font-black uppercase text-white">Todo lo que necesitas para triunfar</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gymCard p-8 rounded-2xl border border-neutral-800 hover:border-gymRed/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-gymRed/20 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div class="w-14 h-14 bg-gymRed/10 rounded-xl flex items-center justify-center text-gymRed text-2xl font-bold mb-6 group-hover:bg-gymRed group-hover:text-white transition-all duration-300 transform group-hover:rotate-6">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Pesas y Musculación</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Zona de peso libre, máquinas convergentes y poleas de alta calidad para hipertrofia y fuerza máxima.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-gymCard p-8 rounded-2xl border border-neutral-800 hover:border-gymRed/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-gymRed/20 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="w-14 h-14 bg-gymRed/10 rounded-xl flex items-center justify-center text-gymRed text-2xl font-bold mb-6 group-hover:bg-gymRed group-hover:text-white transition-all duration-300 transform group-hover:rotate-6">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Cardio Avanzado</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Cintas de correr, elípticas, escaladoras y bicicletas estáticas conectadas con monitores de rendimiento.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-gymCard p-8 rounded-2xl border border-neutral-800 hover:border-gymRed/50 transition-all duration-500 transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-gymRed/20 group" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div class="w-14 h-14 bg-gymRed/10 rounded-xl flex items-center justify-center text-gymRed text-2xl font-bold mb-6 group-hover:bg-gymRed group-hover:text-white transition-all duration-300 transform group-hover:rotate-6">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Nutrición y Asesoría</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Planes alimenticios personalizados y seguimiento con nutricionistas deportivos profesionales.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section id="clases" class="py-24 bg-neutral-950 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="text-gymRed font-bold text-sm uppercase tracking-widest mb-3">Nuestras Clases</h2>
+                <h3 class="text-3xl sm:text-4xl font-black uppercase text-white">Entrena en grupo y motívate</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Class 1 -->
+                <div class="relative rounded-2xl overflow-hidden group border border-neutral-800 shadow-xl" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1549576490-b0b4831ef60a?auto=format&fit=crop&w=800&q=80" alt="CrossFit" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymDark via-gymDark/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform transition-transform duration-300">
+                        <span class="bg-gymRed text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-2 inline-block">Alta Intensidad</span>
+                        <h4 class="text-2xl font-black text-white mb-1">CrossFit / HIIT</h4>
+                        <p class="text-gray-300 text-sm">Quema calorías y gana resistencia cardiovascular extrema.</p>
+                    </div>
+                </div>
+
+                <!-- Class 2 -->
+                <div class="relative rounded-2xl overflow-hidden group border border-neutral-800 shadow-xl" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=80" alt="Spinning" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymDark via-gymDark/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform transition-transform duration-300">
+                        <span class="bg-gymRed text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-2 inline-block">Resistencia</span>
+                        <h4 class="text-2xl font-black text-white mb-1">Indoor Cycling</h4>
+                        <p class="text-gray-300 text-sm">Pedalea al ritmo de la música con entrenamientos dinámicos.</p>
+                    </div>
+                </div>
+
+                <!-- Class 3 -->
+                <div class="relative rounded-2xl overflow-hidden group border border-neutral-800 shadow-xl" data-aos="zoom-in-up" data-aos-duration="800" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=800&q=80" alt="Boxing" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gymDark via-gymDark/40 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6 transform transition-transform duration-300">
+                        <span class="bg-gymRed text-white text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider mb-2 inline-block">Fuerza y Agilidad</span>
+                        <h4 class="text-2xl font-black text-white mb-1">Power Boxing</h4>
+                        <p class="text-gray-300 text-sm">Libera estrés y tonifica todo tu cuerpo con técnicas de combate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers Section -->
+    <section id="entrenadores" class="py-24 bg-gymDark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="text-gymRed font-bold text-sm uppercase tracking-widest mb-3">Staff Profesional</h2>
+                <h3 class="text-3xl sm:text-4xl font-black uppercase text-white">Nuestros Entrenadores</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Trainer 1 -->
+                <div class="bg-gymCard rounded-2xl overflow-hidden border border-neutral-800 text-center pb-6 group transform transition-all duration-300 hover:-translate-y-2 hover:border-gymRed/50" data-aos="flip-left" data-aos-duration="800" data-aos-delay="100">
+                    <div class="overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=600&q=80" alt="Carlos Ruiz" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gymRed/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-1">Carlos Ruiz</h4>
+                    <p class="text-gymRed text-sm font-semibold mb-4">Especialista en Musculación</p>
+                    <div class="flex justify-center space-x-4 text-gray-400">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center hover:bg-gymRed hover:text-white transition-colors transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center hover:bg-gymRed hover:text-white transition-colors transform hover:scale-110"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Trainer 2 -->
+                <div class="bg-gymCard rounded-2xl overflow-hidden border border-neutral-800 text-center pb-6 group transform transition-all duration-300 hover:-translate-y-2 hover:border-gymRed/50" data-aos="flip-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=600&q=80" alt="Laura Gómez" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gymRed/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-1">Laura Gómez</h4>
+                    <p class="text-gymRed text-sm font-semibold mb-4">Instructora de HIIT y CrossFit</p>
+                    <div class="flex justify-center space-x-4 text-gray-400">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center hover:bg-gymRed hover:text-white transition-colors transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center hover:bg-gymRed hover:text-white transition-colors transform hover:scale-110"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+
+                <!-- Trainer 3 -->
+                <div class="bg-gymCard rounded-2xl overflow-hidden border border-neutral-800 text-center pb-6 group transform transition-all duration-300 hover:-translate-y-2 hover:border-gymRed/50" data-aos="flip-left" data-aos-duration="800" data-aos-delay="300">
+                    <div class="overflow-hidden mb-6 relative">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Sofía Méndez" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gymRed/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-1">Sofía Méndez</h4>
+                    <p class="text-gymRed text-sm font-semibold mb-4">Entrenadora Personal & Nutrición</p>
+                    <div class="flex justify-center space-x-4 text-gray-400">
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center hover:bg-gymRed hover:text-white transition-colors transform hover:scale-110"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-neutral-900 flex items-center justify-center hover:bg-gymRed hover:text-white transition-colors transform hover:scale-110"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans Section -->
+    <section id="planes" class="py-24 bg-neutral-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="text-gymRed font-bold text-sm uppercase tracking-widest mb-3">Planes y Tarifas</h2>
+                <h3 class="text-3xl sm:text-4xl font-black uppercase text-white">Elige tu membresía ideal</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Plan 1 -->
+                <div class="bg-gymCard rounded-2xl p-8 border border-neutral-800 flex flex-col justify-between transform transition-all duration-300 hover:scale-105 hover:border-neutral-600" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Básico</h4>
+                        <p class="text-gray-400 text-sm mb-6">Ideal para comenzar tu rutina diaria.</p>
+                        <div class="text-4xl font-black text-white mb-6">$29<span class="text-sm text-gray-400 font-normal"> / mes</span></div>
+                        <ul class="space-y-4 text-gray-300 text-sm mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Acceso a zona de pesas</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Acceso a zona de cardio</li>
+                            <li class="flex items-center text-gray-600"><i class="fa-solid fa-xmark text-gray-600 mr-3"></i> Clases grupales</li>
+                            <li class="flex items-center text-gray-600"><i class="fa-solid fa-xmark text-gray-600 mr-3"></i> Entrenador personal</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="block w-full text-center bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl transition-all border border-neutral-700">Inscribirme</a>
+                </div>
+
+                <!-- Plan 2 (Featured) -->
+                <div class="bg-gymCard rounded-2xl p-8 border-2 border-gymRed flex flex-col justify-between relative shadow-2xl shadow-gymRed/20 transform transition-all duration-300 hover:scale-105" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                    <div class="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gymRed text-white text-xs font-bold uppercase tracking-wider px-4 py-1 rounded-full glow-effect">
+                        Más Popular
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">Pro Total</h4>
+                        <p class="text-gray-400 text-sm mb-6">Para quienes buscan resultados rápidos.</p>
+                        <div class="text-4xl font-black text-white mb-6">$49<span class="text-sm text-gray-400 font-normal"> / mes</span></div>
+                        <ul class="space-y-4 text-gray-300 text-sm mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Acceso total al gimnasio</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Acceso libre a todas las clases</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Casillero personal incluido</li>
+                            <li class="flex items-center text-gray-600"><i class="fa-solid fa-xmark text-gray-600 mr-3"></i> Entrenador personal 1 a 1</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="block w-full text-center bg-gymRed hover:bg-gymRedHover text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-gymRed/30 transform hover:scale-105">Inscribirme</a>
+                </div>
+
+                <!-- Plan 3 -->
+                <div class="bg-gymCard rounded-2xl p-8 border border-neutral-800 flex flex-col justify-between transform transition-all duration-300 hover:scale-105 hover:border-neutral-600" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+                    <div>
+                        <h4 class="text-xl font-bold text-white mb-2">VIP Elite</h4>
+                        <p class="text-gray-400 text-sm mb-6">Atención exclusiva y personalizada.</p>
+                        <div class="text-4xl font-black text-white mb-6">$89<span class="text-sm text-gray-400 font-normal"> / mes</span></div>
+                        <ul class="space-y-4 text-gray-300 text-sm mb-8">
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Acceso total 24/7</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Todas las clases incluidas</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Entrenador personal dedicado</li>
+                            <li class="flex items-center"><i class="fa-solid fa-check text-gymRed mr-3"></i> Plan nutricional mensual</li>
+                        </ul>
+                    </div>
+                    <a href="#contacto" class="block w-full text-center bg-neutral-900 hover:bg-neutral-800 text-white font-bold py-3 rounded-xl transition-all border border-neutral-700">Inscribirme</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <section id="contacto" class="py-24 bg-gymDark border-t border-neutral-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+                <div data-aos="fade-right" data-aos-duration="800">
+                    <h2 class="text-gymRed font-bold text-sm uppercase tracking-widest mb-3">Contacto</h2>
+                    <h3 class="text-3xl sm:text-4xl font-black uppercase text-white mb-6">Visítanos o escríbenos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        ¿Tienes dudas sobre nuestros horarios, clases o quieres agendar una visita guiada? Completa el formulario y nos pondremos en contacto contigo de inmediato.
+                    </p>
+                    <div class="space-y-4 text-gray-300 text-sm">
+                        <div class="flex items-center"><i class="fa-solid fa-location-dot text-gymRed w-6 text-lg mr-3"></i> Av. Principal 123, Ciudad Fitness</div>
+                        <div class="flex items-center"><i class="fa-solid fa-phone text-gymRed w-6 text-lg mr-3"></i> +1 (555) 234-5678</div>
+                        <div class="flex items-center"><i class="fa-solid fa-envelope text-gymRed w-6 text-lg mr-3"></i> contacto@powerfitgym.com</div>
+                    </div>
+                </div>
+
+                <div class="bg-gymCard p-8 rounded-2xl border border-neutral-800 shadow-xl" data-aos="fade-left" data-aos-duration="800">
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Nombre Completo</label>
+                            <input type="text" required class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gymRed text-sm transition-colors" placeholder="Tu nombre">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Correo Electrónico</label>
+                            <input type="email" required class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gymRed text-sm transition-colors" placeholder="tucorreo@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Mensaje</label>
+                            <textarea rows="4" required class="w-full bg-neutral-900 border border-neutral-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gymRed text-sm transition-colors" placeholder="¿En qué podemos ayudarte?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gymRed hover:bg-gymRedHover text-white font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-gymRed/30 text-sm transform hover:scale-[1.02]">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                    <div id="form-success" class="hidden mt-4 p-3 bg-emerald-900/50 border border-emerald-700 text-emerald-200 text-sm rounded-xl text-center animate-bounce">
+                        ¡Mensaje enviado con éxito! Nos pondremos en contacto pronto.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between text-gray-500 text-xs" data-aos="fade-up" data-aos-duration="600">
+                <div class="mb-4 sm:mb-0">
+                    &copy; 2026 PowerFit Gym. Todos los derechos reservados.
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-gymRed transition-colors">Política de Privacidad</a>
+                    <a href="#" class="hover:text-gymRed transition-colors">Términos y Condiciones</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AOS Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animations
+        document.addEventListener('DOMContentLoaded', () => {
+            AOS.init({
+                once: true,
+                offset: 100,
+                easing: 'ease-out-cubic'
+            });
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // Toggle Mobile Menu with Smooth Transition
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-xmark');
+            }
+        });
+
+        // Close menu when clicking on mobile links
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-xmark');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Handle Form Submit simulation without alert()
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const successBox = document.getElementById('form-success');
+            successBox.classList.remove('hidden');
+            event.target.reset();
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
